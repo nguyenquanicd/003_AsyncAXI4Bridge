@@ -1,7 +1,7 @@
 # Repeatable Async AXI bridge simulation flow. Run from this directory with GNU make.
-PYTHON := C:/Users/PC/AppData/Local/Programs/Python/Python312/python.exe
-VERILATOR := C:/Tools/oss-cad-suite/bin/verilator_bin.exe
-VERILATOR_ROOT := C:/Tools/oss-cad-suite/share/verilator
+PYTHON := python
+VERILATOR := tools/oss-cad-suite/bin/verilator_bin.exe
+VERILATOR_ROOT := tools/oss-cad-suite/share/verilator
 RTL_RULES := -Wno-fatal -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC
 BUILD := build
 PROFILES := axi4_base axi4_user axi3
@@ -43,7 +43,7 @@ endef
 $(foreach profile,$(PROFILES),$(foreach seed,$(SEEDS),$(eval $(call META_LOG_RULE,$(profile),$(seed)))))
 
 cdc: synth $(foreach profile,$(PROFILES),$(foreach seed,$(SEEDS),logs/meta_$(profile)_seed$(seed).log))
-	$(PYTHON) C:/Users/PC/.codex/skills/vlsit-rtl-generator/scripts/vlsit_sim_evidence.py cdc logs --min-seeds 3
+	$(PYTHON) tools/.codex/skills/vlsit-rtl-generator/scripts/vlsit_sim_evidence.py cdc logs --min-seeds 3
 
 define WAVE_LOG_RULE
 logs/wave_$(1).log: build/$(2)/Vtb_axi_bridge.exe scripts/normalize_sim_log.py
@@ -66,8 +66,8 @@ waveforms: logs/wave_wf001.log logs/wave_wf002.log logs/wave_wf003.log logs/wave
 	$(PYTHON) scripts/build_waveform_evidence.py
 
 evidence: cdc waveforms
-	$(PYTHON) C:/Users/PC/.codex/skills/vlsit-rtl-generator/scripts/vlsit_sim_evidence.py check ../generation_notes/AsyncAXI4Bridge_Resolved_Design_Specification.md waveforms_sim --logs logs --cdc yes
+	$(PYTHON) tools/.codex/skills/vlsit-rtl-generator/scripts/vlsit_sim_evidence.py check ../generation_notes/AsyncAXI4Bridge_Resolved_Design_Specification.md waveforms_sim --logs logs --cdc yes
 
 test: synth
 	-$(MAKE) -k cdc waveforms
-	$(PYTHON) C:/Users/PC/.codex/skills/vlsit-rtl-generator/scripts/vlsit_sim_evidence.py check ../generation_notes/AsyncAXI4Bridge_Resolved_Design_Specification.md waveforms_sim --logs logs --cdc yes
+	$(PYTHON) tools/.codex/skills/vlsit-rtl-generator/scripts/vlsit_sim_evidence.py check ../generation_notes/AsyncAXI4Bridge_Resolved_Design_Specification.md waveforms_sim --logs logs --cdc yes

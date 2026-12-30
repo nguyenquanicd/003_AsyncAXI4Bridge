@@ -56,10 +56,10 @@ The requested names are explicit, and the AXI3 example establishes the `m_vlsit_
 
 | Check | Command | Expected evidence | Status |
 |---|---|---|---|
-| RTL rule checker | `python C:\Users\PC\.codex\skills\vlsit-rtl-generator\scripts\vlsit_rtl_check.py check rtl\axi3 rtl\axi4_base rtl\axi4_user` | `RESULT: PASS`; 15 existing HIE-02 warnings, matching baseline. | PASS |
-| AXI3 RTL lint | `python C:\Users\PC\.codex\skills\vlsit-rtl-generator\scripts\vlsit_lint_rtl.py lint rtl\filelist.f --top m_vlsit_async_axi3_bridge --tool auto` | No lint errors; existing warnings reported separately. | PASS: 0 errors, 25 `PINCONNECTEMPTY` warnings. |
-| AXI4 base RTL lint | `python C:\Users\PC\.codex\skills\vlsit-rtl-generator\scripts\vlsit_lint_rtl.py lint rtl\filelist.f --top m_vlsit_async_axi4_bridge --tool auto` | No lint errors; existing warnings reported separately. | PASS: 0 errors, 25 `PINCONNECTEMPTY` warnings. |
-| AXI4 USER RTL lint | `python C:\Users\PC\.codex\skills\vlsit-rtl-generator\scripts\vlsit_lint_rtl.py lint rtl\filelist.f --top m_vlsit_async_user_axi4_bridge --tool auto` | No lint errors; existing warnings reported separately. | PASS: 0 errors, 25 `PINCONNECTEMPTY` warnings. |
+| RTL rule checker | `python tools/.codex/skills/vlsit-rtl-generator/scripts/vlsit_rtl_check.py check rtl\axi3 rtl\axi4_base rtl\axi4_user` | `RESULT: PASS`; 15 existing HIE-02 warnings, matching baseline. | PASS |
+| AXI3 RTL lint | `python tools/.codex/skills/vlsit-rtl-generator/scripts/vlsit_lint_rtl.py lint rtl\filelist.f --top m_vlsit_async_axi3_bridge --tool auto` | No lint errors; existing warnings reported separately. | PASS: 0 errors, 25 `PINCONNECTEMPTY` warnings. |
+| AXI4 base RTL lint | `python tools/.codex/skills/vlsit-rtl-generator/scripts/vlsit_lint_rtl.py lint rtl\filelist.f --top m_vlsit_async_axi4_bridge --tool auto` | No lint errors; existing warnings reported separately. | PASS: 0 errors, 25 `PINCONNECTEMPTY` warnings. |
+| AXI4 USER RTL lint | `python tools/.codex/skills/vlsit-rtl-generator/scripts/vlsit_lint_rtl.py lint rtl\filelist.f --top m_vlsit_async_user_axi4_bridge --tool auto` | No lint errors; existing warnings reported separately. | PASS: 0 errors, 25 `PINCONNECTEMPTY` warnings. |
 | Testbench elaboration | `make -C verification build/axi4_base_syn/Vtb_axi_bridge.exe build/axi4_user_syn/Vtb_axi_bridge.exe build/axi3_syn/Vtb_axi_bridge.exe` | All three testbench variants elaborate against the new module names. | BLOCKED before build: MSYS `make.exe` exited with `NtCreateDirectoryObject(...): 0xC0000022`. |
 | Active-reference scan | Search source, specification, filelist, script and diagram files for all three old top identifiers. | No active references remain outside explicitly excluded historical evidence and this snapshot. | PASS: no old identifiers found. |
 

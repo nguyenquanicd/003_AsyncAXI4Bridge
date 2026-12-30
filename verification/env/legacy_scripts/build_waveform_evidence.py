@@ -14,8 +14,8 @@ FIGURES = PROJECT / "spec" / "waveforms"
 EVIDENCE = VERIFICATION / "waveforms_sim"
 LOGS = VERIFICATION / "logs"
 PYTHON = Path(sys.executable)
-CONVERTER = Path(r"C:\Users\PC\.codex\skills\vlsit-wavedrom-waveform\scripts\vlsit_wavedrom_waveform.py")
-RENDERER = Path(r"C:\Users\PC\.codex\skills\vlsit-asic-ip-microspec\scripts\vlsit_waveform_svg.py")
+CONVERTER = Path(r"tools/.codex/skills/vlsit-wavedrom-waveform/scripts/vlsit_wavedrom_waveform.py")
+RENDERER = Path(r"tools/.codex/skills/vlsit-asic-ip-microspec/scripts/vlsit_waveform_svg.py")
 
 WAVES = {
     "WF-001": ("axi_wf001_write_burst", "axi4_base"),
